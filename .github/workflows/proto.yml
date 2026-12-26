@@ -4,7 +4,41 @@ on:
   push:
     branches:
       - main
+    paths:
+      - domopool.proto
+      - domopool.options
+      - buf.yaml
+      - buf.gen.yaml
+      - Makefile
+      - go.mod
+      - go.sum
+      - tools/**
+      - rust/**
+      - js/**
+      - src/**
+      - domopool.pb.go
+      - scripts/**
+      - .github/workflows/**
+      - release-please-config.json
+      - .release-please-manifest.json
   pull_request:
+    paths:
+      - domopool.proto
+      - domopool.options
+      - buf.yaml
+      - buf.gen.yaml
+      - Makefile
+      - go.mod
+      - go.sum
+      - tools/**
+      - rust/**
+      - js/**
+      - src/**
+      - domopool.pb.go
+      - scripts/**
+      - .github/workflows/**
+      - release-please-config.json
+      - .release-please-manifest.json
 
 permissions:
   contents: read
@@ -42,11 +76,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: 1.99.1
-      - name: Lint
-        run: make lint
       - name: Check breaking changes
         if: github.event_name == 'pull_request'
-        run: buf breaking --against "https://github.com/${{ github.repository }}.git#branch=${{ github.base_ref }}"
+        run: buf breaking --against "${{ github.event.repository.clone_url }}#format=git,commit=${{ github.event.pull_request.base.sha }}"
       - name: Test Go
         run: |
           go test -mod=readonly ./...

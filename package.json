@@ -1,7 +1,7 @@
 {
   "name": "@golgoth31/domopool-proto",
   "version": "2.1.0",
-  "description": "Generated JavaScript protobuf bindings for the domopool project",
+  "description": "Generated JavaScript and TypeScript protobuf bindings for the domopool project",
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
@@ -10,14 +10,22 @@
   "homepage": "https://github.com/golgoth31/domopool-proto",
   "main": "js/domopool_pb.js",
   "exports": {
-    ".": "./js/domopool_pb.js"
+    ".": "./js/domopool_pb.js",
+    "./typescript": {
+      "types": "./ts/domopool_pb.ts",
+      "import": "./ts/domopool_pb.ts",
+      "default": "./ts/domopool_pb.ts"
+    }
   },
   "files": [
     "js/domopool_pb.js",
+    "ts/domopool_pb.ts",
+    "ts/package.json",
     "LICENSE",
     "README.md"
   ],
   "dependencies": {
+    "@bufbuild/protobuf": "^2.17.0",
     "google-protobuf": "^4.0.3"
   },
   "engines": {
@@ -28,6 +36,10 @@
     "access": "public"
   },
   "scripts": {
-    "test": "node scripts/js-check.js"
+    "test": "node scripts/js-check.js && node scripts/ts-check.mts && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   }
 }

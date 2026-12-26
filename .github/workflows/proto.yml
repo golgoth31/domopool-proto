@@ -14,9 +14,11 @@ on:
       - go.sum
       - package.json
       - package-lock.json
+      - tsconfig.json
       - tools/**
       - rust/**
       - js/**
+      - ts/**
       - src/**
       - domopool.pb.go
       - scripts/**
@@ -34,9 +36,11 @@ on:
       - go.sum
       - package.json
       - package-lock.json
+      - tsconfig.json
       - tools/**
       - rust/**
       - js/**
+      - ts/**
       - src/**
       - domopool.pb.go
       - scripts/**
@@ -94,7 +98,7 @@ jobs:
           go test -mod=readonly ./...
           go vet -mod=readonly ./...
           go mod tidy -diff
-      - name: Check JavaScript package
+      - name: Check JavaScript and TypeScript package
         run: |
           npm ci --ignore-scripts --no-fund --no-audit
           node --check js/domopool_pb.js

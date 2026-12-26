@@ -6,6 +6,7 @@ modules:
       - rust
       - src
       - js
+      - ts
       - tools
 lint:
   # MINIMAL until the schema can move to package/directory/enum names

@@ -2,7 +2,7 @@
 
 Proto file and generated artifacts for the [domopool project](https://github.com/golgoth31/domopool).
 
-The source of truth is `domopool.proto` and `domopool.options`. The Go, C nanopb, JavaScript, and Rust files are generated and must not be edited by hand.
+The source of truth is `domopool.proto` and `domopool.options`. The Go, C nanopb, JavaScript, TypeScript, and Rust files are generated and must not be edited by hand.
 
 ## Generate
 
@@ -33,6 +33,16 @@ Each GitHub Release also publishes the same package to GitHub Packages:
 ```js
 const domopool = require("@golgoth31/domopool-proto");
 const config = domopool.Config.deserializeBinary(buffer);
+```
+
+TypeScript consumers use the official Protobuf-ES stub:
+
+```ts
+import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
+import { ConfigSchema } from "@golgoth31/domopool-proto/typescript";
+
+const config = fromBinary(ConfigSchema, buffer);
+const bytes = toBinary(ConfigSchema, create(ConfigSchema, { network: { ip: "192.168.100.100" } }));
 ```
 
 Other targets:

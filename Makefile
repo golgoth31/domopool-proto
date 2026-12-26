@@ -3,7 +3,7 @@ UV ?= uv
 BUF ?= buf
 VENV := .venv
 PROTOBUF_CODEGEN_VERSION := 3.7.2
-GENERATED := domopool.pb.go src/domopool.pb.c src/domopool.pb.h js/domopool_pb.js rust/src/domopool.rs
+GENERATED := domopool.pb.go src/domopool.pb.c src/domopool.pb.h js/domopool_pb.js ts/domopool_pb.ts rust/src/domopool.rs
 
 export PATH := $(CURDIR)/$(VENV)/bin:$(HOME)/.cargo/bin:$(PATH)
 

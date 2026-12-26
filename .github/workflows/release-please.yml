@@ -30,13 +30,12 @@ jobs:
     if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release-please.outputs.tag_name }}
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Set crate version from release
-        run: |
-          sed -i "s:__tag_ref__:${{ needs.release-please.outputs.version }}:g" rust/Cargo.toml
-          cat rust/Cargo.toml
-      - name: Build
-        run: cargo build --verbose --manifest-path rust/Cargo.toml
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: 1.99.1
+      - name: Test and build Rust crate
+        run: scripts/rust-check.sh "${{ needs.release-please.outputs.version }}"

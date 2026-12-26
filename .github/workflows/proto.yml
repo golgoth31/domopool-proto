@@ -22,6 +22,12 @@ jobs:
           fetch-depth: 1
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
       - uses: bufbuild/buf-action@37ac33d8960807670a6e9719080e885197b09cc6 # v1.7.0
         with:
           version: 1.76.0
@@ -41,5 +47,14 @@ jobs:
       - name: Check breaking changes
         if: github.event_name == 'pull_request'
         run: buf breaking --against "https://github.com/${{ github.repository }}.git#branch=${{ github.base_ref }}"
+      - name: Test Go
+        run: |
+          go test -mod=readonly ./...
+          go vet -mod=readonly ./...
+          go mod tidy -diff
+      - name: Check JavaScript syntax
+        run: node --check js/domopool_pb.js
+      - name: Test Rust
+        run: scripts/rust-check.sh 0.0.0
       - name: Check generated stubs
         run: make check

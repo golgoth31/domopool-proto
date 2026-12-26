@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/golgoth31/domopool-proto/compare/v1.2.0...v1.2.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ci:** secure release validation ([#10](https://github.com/golgoth31/domopool-proto/issues/10)) ([dea8b29](https://github.com/golgoth31/domopool-proto/commit/dea8b2921b095993ee9fea597d8c8d3aff486e06))
+
 ## [1.2.0](https://github.com/golgoth31/domopool-proto/compare/v1.1.16...v1.2.0) (2026-12-26)
 
 

@@ -75,7 +75,7 @@ jobs:
           require-checksums: true
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
-          toolchain: 1.99.1
+          toolchain: 1.100.1
       - name: Check breaking changes
         if: github.event_name == 'pull_request'
         run: buf breaking --against "${{ github.event.repository.clone_url }}#format=git,commit=${{ github.event.pull_request.base.sha }}"

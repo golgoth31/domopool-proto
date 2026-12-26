@@ -44,7 +44,7 @@ jobs:
           require-checksums: true
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
-          toolchain: 1.99.1
+          toolchain: 1.100.1
       - name: Test Go
         run: |
           go test -mod=readonly ./...
@@ -89,6 +89,6 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
-          toolchain: 1.99.1
+          toolchain: 1.100.1
       - name: Test and build Rust crate
         run: scripts/rust-check.sh "${{ needs.release-please.outputs.version }}"

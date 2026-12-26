@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/golgoth31/domopool-proto/compare/v1.2.1...v2.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* **rust:** migrate protobuf bindings to 3.7.2 ([#16](https://github.com/golgoth31/domopool-proto/issues/16))
+
+### Bug Fixes
+
+* **rust:** migrate protobuf bindings to 3.7.2 ([#16](https://github.com/golgoth31/domopool-proto/issues/16)) ([69910d1](https://github.com/golgoth31/domopool-proto/commit/69910d14862746813228406b2011f34159704b2b))
+
 ## [1.2.1](https://github.com/golgoth31/domopool-proto/compare/v1.2.0...v1.2.1) (2026-12-26)
 
 

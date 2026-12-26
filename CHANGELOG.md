@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/golgoth31/domopool-proto/compare/v2.0.0...v2.1.0) (2026-12-26)
+
+
+### Features
+
+* add JS package and fix IPv4 string bounds ([#20](https://github.com/golgoth31/domopool-proto/issues/20)) ([04afc02](https://github.com/golgoth31/domopool-proto/commit/04afc02ac72e52f64f58f4b8b91cf2b4434495c7))
+
 ## [2.0.0](https://github.com/golgoth31/domopool-proto/compare/v1.2.1...v2.0.0) (2026-12-26)
 
 

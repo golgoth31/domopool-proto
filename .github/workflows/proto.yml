@@ -4,7 +4,41 @@ on:
   push:
     branches:
       - main
+    paths:
+      - domopool.proto
+      - domopool.options
+      - buf.yaml
+      - buf.gen.yaml
+      - Makefile
+      - go.mod
+      - go.sum
+      - tools/**
+      - rust/**
+      - js/**
+      - src/**
+      - domopool.pb.go
+      - scripts/**
+      - .github/workflows/**
+      - release-please-config.json
+      - .release-please-manifest.json
   pull_request:
+    paths:
+      - domopool.proto
+      - domopool.options
+      - buf.yaml
+      - buf.gen.yaml
+      - Makefile
+      - go.mod
+      - go.sum
+      - tools/**
+      - rust/**
+      - js/**
+      - src/**
+      - domopool.pb.go
+      - scripts/**
+      - .github/workflows/**
+      - release-please-config.json
+      - .release-please-manifest.json
 
 permissions:
   contents: read
@@ -16,40 +50,43 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
-      - uses: bufbuild/buf-action@v1.7.0
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+      - uses: bufbuild/buf-action@37ac33d8960807670a6e9719080e885197b09cc6 # v1.7.0
         with:
           version: 1.76.0
+          checksum: a5207dc47826c273d84ce310b803e802c44d5de7d00e999ab3f240905696a0b8
           setup_only: true
           github_token: ${{ github.token }}
-      - uses: astral-sh/setup-uv@v10.4.2
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Lint
-        run: make lint
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          checksum: 5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9
+          require-checksums: true
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.99.1
       - name: Check breaking changes
         if: github.event_name == 'pull_request'
-        run: buf breaking --against "https://github.com/${{ github.repository }}.git#branch=${{ github.base_ref }}"
-      - name: Generate stubs
-        run: make generate
-      - name: Commit generated stubs
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: buf breaking --against "${{ github.event.repository.clone_url }}#format=git,commit=${{ github.event.pull_request.base.sha }}"
+      - name: Test Go
         run: |
-          if git diff --quiet -- domopool.pb.go src/domopool.pb.c src/domopool.pb.h js/domopool_pb.js rust/src/domopool.rs; then
-            echo "Generated stubs are already up to date."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- domopool.pb.go src/domopool.pb.c src/domopool.pb.h js/domopool_pb.js rust/src/domopool.rs
-          git commit -m "chore: regenerate protobuf stubs"
-          git push origin "HEAD:${{ github.head_ref }}"
-      - name: Ensure generated files are committed
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
-        run: git diff --exit-code -- domopool.pb.go src/domopool.pb.c src/domopool.pb.h js/domopool_pb.js rust/src/domopool.rs
+          go test -mod=readonly ./...
+          go vet -mod=readonly ./...
+          go mod tidy -diff
+      - name: Check JavaScript syntax
+        run: node --check js/domopool_pb.js
+      - name: Test Rust
+        run: scripts/rust-check.sh 0.0.0
+      - name: Check generated stubs
+        run: make check

@@ -6,7 +6,7 @@ The source of truth is `domopool.proto` and `domopool.options`. The Go, C nanopb
 
 ## Generate
 
-On pull requests from this repository, CI regenerates the stubs and commits them when they change. You do not need to run the generator locally.
+CI verifies that the generated stubs are up to date and fails if they are stale or untracked. After changing `domopool.proto` or `domopool.options`, run `make generate` locally and commit the generated files.
 
 To regenerate by hand, install [Buf](https://buf.build/docs/cli/installation/), [uv](https://docs.astral.sh/uv/), and a Rust toolchain, then:
 

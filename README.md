@@ -14,7 +14,7 @@ To regenerate by hand, install [Buf](https://buf.build/docs/cli/installation/), 
 make generate
 ```
 
-`make generate` lints the schema, installs the pinned local plugins (`nanopb` 0.4.6 on Python 3.11, and `protobuf-codegen` 3.7.2), and runs `buf generate`.
+`make generate` lints the schema, installs the pinned local plugins (`nanopb` 0.4.9.3 on Python 3.11, and `protobuf-codegen` 3.7.2), and runs `buf generate`.
 
 Other targets:
 
@@ -29,8 +29,6 @@ Plugin versions live in `buf.gen.yaml`, `tools/requirements.txt`, and the Makefi
 ## Dependencies
 
 Renovate ignores the generated stubs. It still tracks the runtimes in `go.mod` and `rust/Cargo.toml`, and the generator pins in `buf.gen.yaml`, the Makefile, and `tools/requirements.txt`.
-
-The Rust crate and `protobuf-codegen` stay on stable 3.x, the JavaScript plugin stays on 3.21.2, and nanopb stays on 0.4.6 so the committed stubs keep matching the firmware and CLI runtimes.
 
 After a generator update, run `make generate` and commit the stubs. CI fails if the generated files are stale.
 

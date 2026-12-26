@@ -100,36 +100,6 @@
       "groupSlug": "github-actions"
     },
     {
-      "description": "Keep nanopb generator on 0.4.6 to match the firmware runtime",
-      "matchDatasources": ["pypi"],
-      "matchPackageNames": ["nanopb"],
-      "allowedVersions": "<=0.4.6"
-    },
-    {
-      "description": "Keep Python protobuf and setuptools pins required by nanopb 0.4.6",
-      "matchDatasources": ["pypi"],
-      "matchPackageNames": ["protobuf", "setuptools"],
-      "enabled": false
-    },
-    {
-      "description": "Keep the JS plugin on 3.21.2; 3.21.4 regresses toObject indentation and v4 breaks the CLI runtime",
-      "matchDatasources": ["npm"],
-      "matchPackageNames": ["google-protobuf"],
-      "allowedVersions": "<=3.21.2"
-    },
-    {
-      "description": "Keep rust-protobuf generator on stable 3.x until 4.x is released",
-      "matchDatasources": ["crate"],
-      "matchPackageNames": ["protobuf-codegen"],
-      "allowedVersions": "<4.0.0"
-    },
-    {
-      "description": "Keep the Rust protobuf runtime on stable 3.x to match generated stubs",
-      "matchManagers": ["cargo"],
-      "matchPackageNames": ["protobuf"],
-      "allowedVersions": "<4.0.0"
-    },
-    {
       "description": "Keep the Go runtime and Buf plugin on the same protobuf version",
       "matchPackageNames": ["google.golang.org/protobuf"],
       "groupName": "Go protobuf",

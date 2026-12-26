@@ -8,7 +8,7 @@ plugins:
     out: .
     opt:
       - paths=source_relative
-  - remote: buf.build/protocolbuffers/js:v3.21.2
+  - remote: buf.build/protocolbuffers/js:v4.0.3
     out: js
     opt:
       - import_style=commonjs

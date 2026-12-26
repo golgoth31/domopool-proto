@@ -13,13 +13,7 @@
 
 var jspb = require('google-protobuf');
 var goog = jspb;
-var global =
-    (typeof globalThis !== 'undefined' && globalThis) ||
-    (typeof window !== 'undefined' && window) ||
-    (typeof global !== 'undefined' && global) ||
-    (typeof self !== 'undefined' && self) ||
-    (function () { return this; }).call(null) ||
-    Function('return this')();
+var global = globalThis;
 
 goog.exportSymbol('proto.domopool.Ads115Alarms', null, global);
 goog.exportSymbol('proto.domopool.Alarms', null, global);
@@ -474,9 +468,9 @@ proto.domopool.NTP.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.NTP.toObject = function(includeInstance, msg) {
   var f, obj = {
-    dayLight: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    server: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    timezone: jspb.Message.getFieldWithDefault(msg, 3, 0)
+dayLight: jspb.Message.getFieldWithDefault(msg, 1, 0),
+server: jspb.Message.getFieldWithDefault(msg, 2, ""),
+timezone: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -489,7 +483,7 @@ proto.domopool.NTP.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.NTP}
  */
 proto.domopool.NTP.deserializeBinary = function(bytes) {
@@ -518,7 +512,7 @@ proto.domopool.NTP.deserializeBinaryFromReader = function(msg, reader) {
       msg.setDayLight(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setServer(value);
       break;
     case 3:
@@ -664,8 +658,8 @@ proto.domopool.Mqtt.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Mqtt.toObject = function(includeInstance, msg) {
   var f, obj = {
-    enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    server: jspb.Message.getFieldWithDefault(msg, 2, "")
+enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+server: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -678,7 +672,7 @@ proto.domopool.Mqtt.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Mqtt}
  */
 proto.domopool.Mqtt.deserializeBinary = function(bytes) {
@@ -707,7 +701,7 @@ proto.domopool.Mqtt.deserializeBinaryFromReader = function(msg, reader) {
       msg.setEnabled(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setServer(value);
       break;
     default:
@@ -824,14 +818,14 @@ proto.domopool.Network.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Network.toObject = function(includeInstance, msg) {
   var f, obj = {
-    dhcp: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    ip: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    netmask: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    gateway: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    dns: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    allowPost: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    mqtt: (f = msg.getMqtt()) && proto.domopool.Mqtt.toObject(includeInstance, f),
-    ntp: (f = msg.getNtp()) && proto.domopool.NTP.toObject(includeInstance, f)
+dhcp: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+ip: jspb.Message.getFieldWithDefault(msg, 2, ""),
+netmask: jspb.Message.getFieldWithDefault(msg, 3, ""),
+gateway: jspb.Message.getFieldWithDefault(msg, 4, ""),
+dns: jspb.Message.getFieldWithDefault(msg, 5, ""),
+allowPost: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+mqtt: (f = msg.getMqtt()) && proto.domopool.Mqtt.toObject(includeInstance, f),
+ntp: (f = msg.getNtp()) && proto.domopool.NTP.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -844,7 +838,7 @@ proto.domopool.Network.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Network}
  */
 proto.domopool.Network.deserializeBinary = function(bytes) {
@@ -873,19 +867,19 @@ proto.domopool.Network.deserializeBinaryFromReader = function(msg, reader) {
       msg.setDhcp(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setIp(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setNetmask(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setGateway(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setDns(value);
       break;
     case 6:
@@ -1206,9 +1200,9 @@ proto.domopool.Temp.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Temp.toObject = function(includeInstance, msg) {
   var f, obj = {
-    enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    init: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    addr: jspb.Message.getFieldWithDefault(msg, 3, "")
+enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+init: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+addr: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -1221,7 +1215,7 @@ proto.domopool.Temp.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Temp}
  */
 proto.domopool.Temp.deserializeBinary = function(bytes) {
@@ -1254,7 +1248,7 @@ proto.domopool.Temp.deserializeBinaryFromReader = function(msg, reader) {
       msg.setInit(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setAddr(value);
       break;
     default:
@@ -1396,20 +1390,20 @@ proto.domopool.Limits.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Limits.toObject = function(includeInstance, msg) {
   var f, obj = {
-    wpMin: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    wpMax: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    phMin: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0),
-    phMax: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
-    chMin: jspb.Message.getFloatingPointFieldWithDefault(msg, 5, 0.0),
-    chMax: jspb.Message.getFloatingPointFieldWithDefault(msg, 6, 0.0),
-    chWaitBeforeAllow: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    chWaitBeforeDeny: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    chTempThresholdHigh: jspb.Message.getFloatingPointFieldWithDefault(msg, 9, 0.0),
-    chTempThresholdLow: jspb.Message.getFloatingPointFieldWithDefault(msg, 10, 0.0),
-    wp0Derive: jspb.Message.getFieldWithDefault(msg, 11, 0),
-    twMin: jspb.Message.getFloatingPointFieldWithDefault(msg, 12, 0.0),
-    twMax: jspb.Message.getFloatingPointFieldWithDefault(msg, 13, 0.0),
-    tambMin: jspb.Message.getFloatingPointFieldWithDefault(msg, 14, 0.0)
+wpMin: jspb.Message.getFieldWithDefault(msg, 1, 0),
+wpMax: jspb.Message.getFieldWithDefault(msg, 2, 0),
+phMin: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0),
+phMax: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
+chMin: jspb.Message.getFloatingPointFieldWithDefault(msg, 5, 0.0),
+chMax: jspb.Message.getFloatingPointFieldWithDefault(msg, 6, 0.0),
+chWaitBeforeAllow: jspb.Message.getFieldWithDefault(msg, 7, 0),
+chWaitBeforeDeny: jspb.Message.getFieldWithDefault(msg, 8, 0),
+chTempThresholdHigh: jspb.Message.getFloatingPointFieldWithDefault(msg, 9, 0.0),
+chTempThresholdLow: jspb.Message.getFloatingPointFieldWithDefault(msg, 10, 0.0),
+wp0Derive: jspb.Message.getFieldWithDefault(msg, 11, 0),
+twMin: jspb.Message.getFloatingPointFieldWithDefault(msg, 12, 0.0),
+twMax: jspb.Message.getFloatingPointFieldWithDefault(msg, 13, 0.0),
+tambMin: jspb.Message.getFloatingPointFieldWithDefault(msg, 14, 0.0)
   };
 
   if (includeInstance) {
@@ -1422,7 +1416,7 @@ proto.domopool.Limits.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Limits}
  */
 proto.domopool.Limits.deserializeBinary = function(bytes) {
@@ -1916,15 +1910,15 @@ proto.domopool.AnalogSensor.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.AnalogSensor.toObject = function(includeInstance, msg) {
   var f, obj = {
-    enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    adcPin: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    threshold: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    thresholdAccuracy: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    vmin: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    vmax: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    precisionFactor: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    autoCal: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-    vAccuracy: jspb.Message.getFieldWithDefault(msg, 9, 0)
+enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+adcPin: jspb.Message.getFieldWithDefault(msg, 3, 0),
+threshold: jspb.Message.getFieldWithDefault(msg, 2, 0),
+thresholdAccuracy: jspb.Message.getFieldWithDefault(msg, 4, 0),
+vmin: jspb.Message.getFieldWithDefault(msg, 5, 0),
+vmax: jspb.Message.getFieldWithDefault(msg, 6, 0),
+precisionFactor: jspb.Message.getFieldWithDefault(msg, 7, 0),
+autoCal: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+vAccuracy: jspb.Message.getFieldWithDefault(msg, 9, 0)
   };
 
   if (includeInstance) {
@@ -1937,7 +1931,7 @@ proto.domopool.AnalogSensor.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.AnalogSensor}
  */
 proto.domopool.AnalogSensor.deserializeBinary = function(bytes) {
@@ -2286,18 +2280,18 @@ proto.domopool.Sensors.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Sensors.toObject = function(includeInstance, msg) {
   var f, obj = {
-    twin: (f = msg.getTwin()) && proto.domopool.Temp.toObject(includeInstance, f),
-    twout: (f = msg.getTwout()) && proto.domopool.Temp.toObject(includeInstance, f),
-    tamb: (f = msg.getTamb()) && proto.domopool.Temp.toObject(includeInstance, f),
-    waitForConversion: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    tempResolution: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    precisionFactor: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    ph: (f = msg.getPh()) && proto.domopool.AnalogSensor.toObject(includeInstance, f),
-    ch: (f = msg.getCh()) && proto.domopool.AnalogSensor.toObject(includeInstance, f),
-    wp: (f = msg.getWp()) && proto.domopool.AnalogSensor.toObject(includeInstance, f),
-    adcMode: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    adcDatarate: jspb.Message.getFieldWithDefault(msg, 11, 0),
-    adcGain: jspb.Message.getFieldWithDefault(msg, 12, 0)
+twin: (f = msg.getTwin()) && proto.domopool.Temp.toObject(includeInstance, f),
+twout: (f = msg.getTwout()) && proto.domopool.Temp.toObject(includeInstance, f),
+tamb: (f = msg.getTamb()) && proto.domopool.Temp.toObject(includeInstance, f),
+waitForConversion: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+tempResolution: jspb.Message.getFieldWithDefault(msg, 5, 0),
+precisionFactor: jspb.Message.getFieldWithDefault(msg, 6, 0),
+ph: (f = msg.getPh()) && proto.domopool.AnalogSensor.toObject(includeInstance, f),
+ch: (f = msg.getCh()) && proto.domopool.AnalogSensor.toObject(includeInstance, f),
+wp: (f = msg.getWp()) && proto.domopool.AnalogSensor.toObject(includeInstance, f),
+adcMode: jspb.Message.getFieldWithDefault(msg, 10, 0),
+adcDatarate: jspb.Message.getFieldWithDefault(msg, 11, 0),
+adcGain: jspb.Message.getFieldWithDefault(msg, 12, 0)
   };
 
   if (includeInstance) {
@@ -2310,7 +2304,7 @@ proto.domopool.Sensors.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Sensors}
  */
 proto.domopool.Sensors.deserializeBinary = function(bytes) {
@@ -2872,13 +2866,13 @@ proto.domopool.Global.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Global.toObject = function(includeInstance, msg) {
   var f, obj = {
-    lcdBacklightDuration: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    ackDuration: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    ackTone: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0),
-    serialOut: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    displayStartup: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    forceLight: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    wdtDuration: jspb.Message.getFieldWithDefault(msg, 7, 0)
+lcdBacklightDuration: jspb.Message.getFieldWithDefault(msg, 1, 0),
+ackDuration: jspb.Message.getFieldWithDefault(msg, 2, 0),
+ackTone: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0),
+serialOut: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+displayStartup: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+forceLight: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+wdtDuration: jspb.Message.getFieldWithDefault(msg, 7, 0)
   };
 
   if (includeInstance) {
@@ -2891,7 +2885,7 @@ proto.domopool.Global.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Global}
  */
 proto.domopool.Global.deserializeBinary = function(bytes) {
@@ -3182,15 +3176,15 @@ proto.domopool.Pump.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Pump.toObject = function(includeInstance, msg) {
   var f, obj = {
-    forceFilter: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    forcePh: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    forceCh: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    automatic: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    recover: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    forceCheck: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    forceDuration: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    forceStartTime: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    timing: jspb.Message.getFieldWithDefault(msg, 9, 0)
+forceFilter: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+forcePh: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+forceCh: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+automatic: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+recover: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+forceCheck: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+forceDuration: jspb.Message.getFieldWithDefault(msg, 7, 0),
+forceStartTime: jspb.Message.getFieldWithDefault(msg, 8, 0),
+timing: jspb.Message.getFieldWithDefault(msg, 9, 0)
   };
 
   if (includeInstance) {
@@ -3203,7 +3197,7 @@ proto.domopool.Pump.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Pump}
  */
 proto.domopool.Pump.deserializeBinary = function(bytes) {
@@ -3552,9 +3546,9 @@ proto.domopool.Ads115Alarms.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Ads115Alarms.toObject = function(includeInstance, msg) {
   var f, obj = {
-    notReady: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    notStarted: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    notConnected: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+notReady: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+notStarted: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+notConnected: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -3567,7 +3561,7 @@ proto.domopool.Ads115Alarms.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Ads115Alarms}
  */
 proto.domopool.Ads115Alarms.deserializeBinary = function(bytes) {
@@ -3742,10 +3736,10 @@ proto.domopool.MqttAlarms.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.MqttAlarms.toObject = function(includeInstance, msg) {
   var f, obj = {
-    metrics: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    states: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    alarms: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    temps: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
+metrics: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+states: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+alarms: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+temps: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
   };
 
   if (includeInstance) {
@@ -3758,7 +3752,7 @@ proto.domopool.MqttAlarms.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.MqttAlarms}
  */
 proto.domopool.MqttAlarms.deserializeBinary = function(bytes) {
@@ -3962,20 +3956,20 @@ proto.domopool.Alarms.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Alarms.toObject = function(includeInstance, msg) {
   var f, obj = {
-    filter: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    ph: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    ch: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    rtc: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    wpHigh: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    wpLow: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
-    wpBroken: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-    ads1115: (f = msg.getAds1115()) && proto.domopool.Ads115Alarms.toObject(includeInstance, f),
-    twFrost: jspb.Message.getBooleanFieldWithDefault(msg, 10, false),
-    twHigh: jspb.Message.getBooleanFieldWithDefault(msg, 11, false),
-    tambFrost: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
-    mqtt: (f = msg.getMqtt()) && proto.domopool.MqttAlarms.toObject(includeInstance, f),
-    reboot: jspb.Message.getBooleanFieldWithDefault(msg, 14, false),
-    wpValue: jspb.Message.getFieldWithDefault(msg, 15, 0)
+filter: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+ph: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+ch: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+rtc: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+wpHigh: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+wpLow: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
+wpBroken: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+ads1115: (f = msg.getAds1115()) && proto.domopool.Ads115Alarms.toObject(includeInstance, f),
+twFrost: jspb.Message.getBooleanFieldWithDefault(msg, 10, false),
+twHigh: jspb.Message.getBooleanFieldWithDefault(msg, 11, false),
+tambFrost: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
+mqtt: (f = msg.getMqtt()) && proto.domopool.MqttAlarms.toObject(includeInstance, f),
+reboot: jspb.Message.getBooleanFieldWithDefault(msg, 14, false),
+wpValue: jspb.Message.getFieldWithDefault(msg, 15, 0)
   };
 
   if (includeInstance) {
@@ -3988,7 +3982,7 @@ proto.domopool.Alarms.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Alarms}
  */
 proto.domopool.Alarms.deserializeBinary = function(bytes) {
@@ -4524,11 +4518,11 @@ proto.domopool.Tests.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Tests.toObject = function(includeInstance, msg) {
   var f, obj = {
-    enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    twater: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0),
-    tamb: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0),
-    ph: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
-    pressure: jspb.Message.getFloatingPointFieldWithDefault(msg, 5, 0.0)
+enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+twater: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0),
+tamb: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0),
+ph: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
+pressure: jspb.Message.getFloatingPointFieldWithDefault(msg, 5, 0.0)
   };
 
   if (includeInstance) {
@@ -4541,7 +4535,7 @@ proto.domopool.Tests.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Tests}
  */
 proto.domopool.Tests.deserializeBinary = function(bytes) {
@@ -4774,17 +4768,17 @@ proto.domopool.Metrics.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Metrics.toObject = function(includeInstance, msg) {
   var f, obj = {
-    tamb: jspb.Message.getFloatingPointFieldWithDefault(msg, 1, 0.0),
-    twater: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0),
-    savedTwater: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0),
-    ph: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
-    ch: jspb.Message.getFloatingPointFieldWithDefault(msg, 5, 0.0),
-    wp: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    wpVolt: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    overChTHighDuration: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    underChTLowDuration: jspb.Message.getFieldWithDefault(msg, 9, 0),
-    hour: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    time: jspb.Message.getFieldWithDefault(msg, 11, "")
+tamb: jspb.Message.getFloatingPointFieldWithDefault(msg, 1, 0.0),
+twater: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0),
+savedTwater: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0),
+ph: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
+ch: jspb.Message.getFloatingPointFieldWithDefault(msg, 5, 0.0),
+wp: jspb.Message.getFieldWithDefault(msg, 6, 0),
+wpVolt: jspb.Message.getFieldWithDefault(msg, 7, 0),
+overChTHighDuration: jspb.Message.getFieldWithDefault(msg, 8, 0),
+underChTLowDuration: jspb.Message.getFieldWithDefault(msg, 9, 0),
+hour: jspb.Message.getFieldWithDefault(msg, 10, 0),
+time: jspb.Message.getFieldWithDefault(msg, 11, "")
   };
 
   if (includeInstance) {
@@ -4797,7 +4791,7 @@ proto.domopool.Metrics.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Metrics}
  */
 proto.domopool.Metrics.deserializeBinary = function(bytes) {
@@ -4862,7 +4856,7 @@ proto.domopool.Metrics.deserializeBinaryFromReader = function(msg, reader) {
       msg.setHour(value);
       break;
     case 11:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setTime(value);
       break;
     default:
@@ -5204,20 +5198,20 @@ proto.domopool.States.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.States.toObject = function(includeInstance, msg) {
   var f, obj = {
-    startup: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    filterOn: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    phOn: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    chOn: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    automatic: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    netActive: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    ntp: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
-    rtc: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-    lightOn: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
-    mqttConnected: jspb.Message.getBooleanFieldWithDefault(msg, 10, false),
-    recover: jspb.Message.getBooleanFieldWithDefault(msg, 11, false),
-    dynamic: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
-    halfDay: jspb.Message.getBooleanFieldWithDefault(msg, 13, false),
-    fullDay: jspb.Message.getBooleanFieldWithDefault(msg, 14, false)
+startup: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+filterOn: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+phOn: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+chOn: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+automatic: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+netActive: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+ntp: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
+rtc: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+lightOn: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
+mqttConnected: jspb.Message.getBooleanFieldWithDefault(msg, 10, false),
+recover: jspb.Message.getBooleanFieldWithDefault(msg, 11, false),
+dynamic: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
+halfDay: jspb.Message.getBooleanFieldWithDefault(msg, 13, false),
+fullDay: jspb.Message.getBooleanFieldWithDefault(msg, 14, false)
   };
 
   if (includeInstance) {
@@ -5230,7 +5224,7 @@ proto.domopool.States.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.States}
  */
 proto.domopool.States.deserializeBinary = function(bytes) {
@@ -5724,16 +5718,16 @@ proto.domopool.Versions.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Versions.toObject = function(includeInstance, msg) {
   var f, obj = {
-    domopool: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    platformio: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    espIdf: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    xtensa: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    tftEspi: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    dallastemp: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    ads1115: jspb.Message.getFieldWithDefault(msg, 8, ""),
-    nanopb: jspb.Message.getFieldWithDefault(msg, 9, ""),
-    mqtt: jspb.Message.getFieldWithDefault(msg, 10, ""),
-    arduinojson: jspb.Message.getFieldWithDefault(msg, 11, "")
+domopool: jspb.Message.getFieldWithDefault(msg, 1, ""),
+platformio: jspb.Message.getFieldWithDefault(msg, 2, 0),
+espIdf: jspb.Message.getFieldWithDefault(msg, 3, ""),
+xtensa: jspb.Message.getFieldWithDefault(msg, 4, ""),
+tftEspi: jspb.Message.getFieldWithDefault(msg, 6, ""),
+dallastemp: jspb.Message.getFieldWithDefault(msg, 7, ""),
+ads1115: jspb.Message.getFieldWithDefault(msg, 8, ""),
+nanopb: jspb.Message.getFieldWithDefault(msg, 9, ""),
+mqtt: jspb.Message.getFieldWithDefault(msg, 10, ""),
+arduinojson: jspb.Message.getFieldWithDefault(msg, 11, "")
   };
 
   if (includeInstance) {
@@ -5746,7 +5740,7 @@ proto.domopool.Versions.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Versions}
  */
 proto.domopool.Versions.deserializeBinary = function(bytes) {
@@ -5771,7 +5765,7 @@ proto.domopool.Versions.deserializeBinaryFromReader = function(msg, reader) {
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setDomopool(value);
       break;
     case 2:
@@ -5779,35 +5773,35 @@ proto.domopool.Versions.deserializeBinaryFromReader = function(msg, reader) {
       msg.setPlatformio(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setEspIdf(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setXtensa(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setTftEspi(value);
       break;
     case 7:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setDallastemp(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setAds1115(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setNanopb(value);
       break;
     case 10:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setMqtt(value);
       break;
     case 11:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setArduinojson(value);
       break;
     default:
@@ -6124,9 +6118,9 @@ proto.domopool.Infos.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Infos.toObject = function(includeInstance, msg) {
   var f, obj = {
-    compile: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    boardName: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    versions: (f = msg.getVersions()) && proto.domopool.Versions.toObject(includeInstance, f)
+compile: jspb.Message.getFieldWithDefault(msg, 1, ""),
+boardName: jspb.Message.getFieldWithDefault(msg, 2, ""),
+versions: (f = msg.getVersions()) && proto.domopool.Versions.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -6139,7 +6133,7 @@ proto.domopool.Infos.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Infos}
  */
 proto.domopool.Infos.deserializeBinary = function(bytes) {
@@ -6164,11 +6158,11 @@ proto.domopool.Infos.deserializeBinaryFromReader = function(msg, reader) {
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setCompile(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setBoardName(value);
       break;
     case 3:
@@ -6335,16 +6329,16 @@ proto.domopool.Config.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Config.toObject = function(includeInstance, msg) {
   var f, obj = {
-    network: (f = msg.getNetwork()) && proto.domopool.Network.toObject(includeInstance, f),
-    sensors: (f = msg.getSensors()) && proto.domopool.Sensors.toObject(includeInstance, f),
-    global: (f = msg.getGlobal()) && proto.domopool.Global.toObject(includeInstance, f),
-    pump: (f = msg.getPump()) && proto.domopool.Pump.toObject(includeInstance, f),
-    metrics: (f = msg.getMetrics()) && proto.domopool.Metrics.toObject(includeInstance, f),
-    states: (f = msg.getStates()) && proto.domopool.States.toObject(includeInstance, f),
-    alarms: (f = msg.getAlarms()) && proto.domopool.Alarms.toObject(includeInstance, f),
-    tests: (f = msg.getTests()) && proto.domopool.Tests.toObject(includeInstance, f),
-    infos: (f = msg.getInfos()) && proto.domopool.Infos.toObject(includeInstance, f),
-    limits: (f = msg.getLimits()) && proto.domopool.Limits.toObject(includeInstance, f)
+network: (f = msg.getNetwork()) && proto.domopool.Network.toObject(includeInstance, f),
+sensors: (f = msg.getSensors()) && proto.domopool.Sensors.toObject(includeInstance, f),
+global: (f = msg.getGlobal()) && proto.domopool.Global.toObject(includeInstance, f),
+pump: (f = msg.getPump()) && proto.domopool.Pump.toObject(includeInstance, f),
+metrics: (f = msg.getMetrics()) && proto.domopool.Metrics.toObject(includeInstance, f),
+states: (f = msg.getStates()) && proto.domopool.States.toObject(includeInstance, f),
+alarms: (f = msg.getAlarms()) && proto.domopool.Alarms.toObject(includeInstance, f),
+tests: (f = msg.getTests()) && proto.domopool.Tests.toObject(includeInstance, f),
+infos: (f = msg.getInfos()) && proto.domopool.Infos.toObject(includeInstance, f),
+limits: (f = msg.getLimits()) && proto.domopool.Limits.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -6357,7 +6351,7 @@ proto.domopool.Config.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Config}
  */
 proto.domopool.Config.deserializeBinary = function(bytes) {
@@ -6945,10 +6939,10 @@ proto.domopool.Relay.prototype.toObject = function(opt_includeInstance) {
  */
 proto.domopool.Relay.toObject = function(includeInstance, msg) {
   var f, obj = {
-    state: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    relay: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    duration: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    startTime: jspb.Message.getFieldWithDefault(msg, 4, 0)
+state: jspb.Message.getFieldWithDefault(msg, 1, 0),
+relay: jspb.Message.getFieldWithDefault(msg, 2, 0),
+duration: jspb.Message.getFieldWithDefault(msg, 3, 0),
+startTime: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -6961,7 +6955,7 @@ proto.domopool.Relay.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.domopool.Relay}
  */
 proto.domopool.Relay.deserializeBinary = function(bytes) {

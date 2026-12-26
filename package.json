@@ -1,6 +1,6 @@
 {
   "name": "@golgoth31/domopool-proto",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Generated JavaScript and TypeScript protobuf bindings for the domopool project",
   "license": "GPL-3.0-only",
   "repository": {

@@ -15,5 +15,7 @@ plugins:
       - binary
   - local: protoc-gen-nanopb
     out: src
-  - local: protoc-gen-rust
+  - local: protoc-gen-rs
     out: rust/src
+    opt:
+      - gen_mod_rs=false

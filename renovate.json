@@ -112,16 +112,35 @@
       "enabled": false
     },
     {
-      "description": "Keep the JS plugin on 3.21.x while the CLI still uses google-protobuf 3",
+      "description": "Keep the JS plugin on 3.21.2; 3.21.4 regresses toObject indentation and v4 breaks the CLI runtime",
       "matchDatasources": ["npm"],
       "matchPackageNames": ["google-protobuf"],
+      "allowedVersions": "<=3.21.2"
+    },
+    {
+      "description": "Keep rust-protobuf generator on stable 3.x until 4.x is released",
+      "matchDatasources": ["crate"],
+      "matchPackageNames": ["protobuf-codegen"],
       "allowedVersions": "<4.0.0"
     },
     {
-      "description": "Keep rust-protobuf generator on 2.x until the crate migrates",
+      "description": "Keep the Rust protobuf runtime on stable 3.x to match generated stubs",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["protobuf"],
+      "allowedVersions": "<4.0.0"
+    },
+    {
+      "description": "Keep the Go runtime and Buf plugin on the same protobuf version",
+      "matchPackageNames": ["google.golang.org/protobuf"],
+      "groupName": "Go protobuf",
+      "groupSlug": "go-protobuf"
+    },
+    {
+      "description": "Keep the Rust protobuf runtime and generator together",
       "matchDatasources": ["crate"],
-      "matchPackageNames": ["protobuf-codegen"],
-      "allowedVersions": "<3.0.0"
+      "matchPackageNames": ["protobuf", "protobuf-codegen"],
+      "groupName": "Rust protobuf",
+      "groupSlug": "rust-protobuf"
     }
   ]
 }

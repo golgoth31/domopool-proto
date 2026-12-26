@@ -15,6 +15,7 @@
     "domopool.pb.go",
     "src/**",
     "js/**",
+    "ts/**",
     "rust/src/domopool.rs"
   ],
   "vulnerabilityAlerts": {
@@ -43,6 +44,17 @@
         "remote:\\s*buf\\.build/protocolbuffers/js:(?<currentValue>v[^\\s]+)"
       ],
       "depNameTemplate": "google-protobuf",
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Track the TypeScript Buf plugin pinned in buf.gen.yaml",
+      "managerFilePatterns": ["/^buf\\.gen\\.yaml$/"],
+      "matchStrings": [
+        "remote:\\s*buf\\.build/bufbuild/es:(?<currentValue>v[^\\s]+)"
+      ],
+      "depNameTemplate": "@bufbuild/protobuf",
       "datasourceTemplate": "npm",
       "versioningTemplate": "semver"
     },
@@ -110,6 +122,12 @@
       "matchPackageNames": ["google-protobuf"],
       "groupName": "JavaScript protobuf",
       "groupSlug": "javascript-protobuf"
+    },
+    {
+      "description": "Keep the TypeScript runtime and Buf plugin on the same protobuf version",
+      "matchPackageNames": ["@bufbuild/protobuf"],
+      "groupName": "TypeScript protobuf",
+      "groupSlug": "typescript-protobuf"
     },
     {
       "description": "Keep the Rust protobuf runtime and generator together",

@@ -56,7 +56,7 @@ jobs:
           go test -mod=readonly ./...
           go vet -mod=readonly ./...
           go mod tidy -diff
-      - name: Check JavaScript package
+      - name: Check JavaScript and TypeScript package
         run: |
           npm ci --ignore-scripts --no-fund --no-audit
           node --check js/domopool_pb.js
@@ -119,7 +119,7 @@ jobs:
           node-version: 26
           registry-url: https://npm.pkg.github.com
           scope: "@golgoth31"
-      - name: Test JavaScript package
+      - name: Test JavaScript and TypeScript package
         run: |
           npm ci --ignore-scripts --no-fund --no-audit
           npm test

@@ -13,6 +13,11 @@ plugins:
     opt:
       - import_style=commonjs
       - binary
+  - remote: buf.build/bufbuild/es:v2.17.0
+    out: ts
+    opt:
+      - target=ts
+      - erasable_syntax=true
   - local: protoc-gen-nanopb
     out: src
   - local: protoc-gen-rs

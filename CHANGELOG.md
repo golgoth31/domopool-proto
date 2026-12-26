@@ -1,0 +1,17 @@
+# Changelog
+
+## [1.2.0](https://github.com/golgoth31/domopool-proto/compare/v1.1.16...v1.2.0) (2026-12-26)
+
+
+### Features
+
+* automate protobuf generation and releases ([9ba8b1c](https://github.com/golgoth31/domopool-proto/commit/9ba8b1c870275396379cc942b19a8b2d0d6659fc))
+* Bump nanopb to 0.4.6 ([0205f3a](https://github.com/golgoth31/domopool-proto/commit/0205f3a098b295edc64a885f17580050828d5170))
+
+
+### Bug Fixes
+
+* **deps:** update module google.golang.org/protobuf to v1.33.0 [security] ([f99c081](https://github.com/golgoth31/domopool-proto/commit/f99c081dbc02d75a14a9854db4aa18eff5f38bc2))
+* **deps:** update module google.golang.org/protobuf to v1.33.0 [security] ([8f36c87](https://github.com/golgoth31/domopool-proto/commit/8f36c8789f90cb0a2b9abb1e2b1f28d61f48321c))
+* **deps:** update module google.golang.org/protobuf to v1.36.12 ([f0d66b5](https://github.com/golgoth31/domopool-proto/commit/f0d66b558ef40754bb9644f6716b4e4de2770df5))
+* **deps:** update module google.golang.org/protobuf to v1.36.12 ([9f2a921](https://github.com/golgoth31/domopool-proto/commit/9f2a921317dd340c501034f9d135ebaf20e1d0ce))

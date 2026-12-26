@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/golgoth31/domopool-proto/compare/v2.2.0...v2.2.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* declare the Go module path as /v2 ([#26](https://github.com/golgoth31/domopool-proto/issues/26)) ([73b1d75](https://github.com/golgoth31/domopool-proto/commit/73b1d7510af48705deaa9373f44984ba333dd750))
+
 ## [2.2.0](https://github.com/golgoth31/domopool-proto/compare/v2.1.0...v2.2.0) (2026-12-26)
 
 

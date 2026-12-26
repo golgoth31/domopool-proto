@@ -1,4 +1,4 @@
-module github.com/golgoth31/domopool-proto
+module github.com/golgoth31/domopool-proto/v2
 
 go 1.26
 

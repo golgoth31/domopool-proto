@@ -16,6 +16,20 @@ make generate
 
 `make generate` lints the schema, installs the pinned local plugins (`nanopb` 0.4.9.3 on Python 3.11, and `protobuf-codegen` 3.7.2), and runs `buf generate`.
 
+## Go module
+
+The Go module path is `github.com/golgoth31/domopool-proto/v2`. Go requires that `/v2` suffix for major version 2 and later. After the next release, consumers import:
+
+```bash
+go get github.com/golgoth31/domopool-proto/v2@vX.Y.Z
+```
+
+```go
+import domopool_proto "github.com/golgoth31/domopool-proto/v2"
+```
+
+The already published `v2.0.0`, `v2.1.0`, and `v2.2.0` tags stay invalid for Go modules. The first usable Go version is the release that contains this module path.
+
 ## JavaScript package
 
 The generated CommonJS stub is packaged as `@golgoth31/domopool-proto`. A CLI can depend on a git tag without copying `js/domopool_pb.js`:

@@ -3,3 +3,4 @@ rust/target/
 __pycache__/
 *.pyc
 .serena/
+docs/superpowers/plans/

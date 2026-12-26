@@ -1,5 +1,5 @@
 module github.com/golgoth31/domopool-proto
 
-go 1.19
+go 1.23
 
-require google.golang.org/protobuf v1.33.0
+require google.golang.org/protobuf v1.36.12

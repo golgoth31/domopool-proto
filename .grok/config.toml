@@ -1,0 +1,15 @@
+# Serena n'apporte rien dans ce dépôt protobuf. Le serveur reste actif ailleurs.
+[mcp_servers.serena]
+command = "uvx"
+args = [
+  "--from",
+  "serena-agent",
+  "serena",
+  "start-mcp-server",
+  "--project-from-cwd",
+  "--context",
+  "claude-code",
+  "--open-web-dashboard",
+  "False",
+]
+enabled = false

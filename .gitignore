@@ -1,0 +1,5 @@
+.venv/
+rust/target/
+__pycache__/
+*.pyc
+.serena/

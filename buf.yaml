@@ -1,0 +1,19 @@
+version: v2
+modules:
+  - path: .
+    excludes:
+      - .venv
+      - rust
+      - src
+      - js
+      - tools
+lint:
+  # MINIMAL until the schema can move to package/directory/enum names
+  # that STANDARD requires. Those renames would break firmware and CLI.
+  use:
+    - MINIMAL
+  except:
+    - PACKAGE_DIRECTORY_MATCH
+breaking:
+  use:
+    - FILE

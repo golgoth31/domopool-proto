@@ -1,6 +1,127 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:best-practices",
+    "schedule:weekly"
+  ],
+  "timezone": "Europe/Paris",
+  "labels": ["dependencies"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "separateMajorMinor": true,
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "ignorePaths": [
+    "domopool.pb.go",
+    "src/**",
+    "js/**",
+    "rust/src/domopool.rs"
+  ],
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "groupName": "security updates",
+    "groupSlug": "security-updates"
+  },
+  "osvVulnerabilityAlerts": true,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track the Go Buf plugin pinned in buf.gen.yaml",
+      "managerFilePatterns": ["/^buf\\.gen\\.yaml$/"],
+      "matchStrings": [
+        "remote:\\s*buf\\.build/protocolbuffers/go:(?<currentValue>v[^\\s]+)"
+      ],
+      "depNameTemplate": "google.golang.org/protobuf",
+      "datasourceTemplate": "go",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Track the JavaScript Buf plugin pinned in buf.gen.yaml",
+      "managerFilePatterns": ["/^buf\\.gen\\.yaml$/"],
+      "matchStrings": [
+        "remote:\\s*buf\\.build/protocolbuffers/js:(?<currentValue>v[^\\s]+)"
+      ],
+      "depNameTemplate": "google-protobuf",
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Track the rust-protobuf generator pinned in the Makefile",
+      "managerFilePatterns": ["/^Makefile$/"],
+      "matchStrings": [
+        "PROTOBUF_CODEGEN_VERSION\\s*:=\\s*(?<currentValue>[^\\s]+)"
+      ],
+      "depNameTemplate": "protobuf-codegen",
+      "datasourceTemplate": "crate",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Keep go.mod tidy after Go module updates",
+      "matchManagers": ["gomod"],
+      "postUpdateOptions": ["gomodTidy"]
+    },
+    {
+      "description": "Group non-major Go module updates",
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "Go modules",
+      "groupSlug": "go-modules"
+    },
+    {
+      "description": "Group non-major Rust crate updates",
+      "matchManagers": ["cargo"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "Rust crates",
+      "groupSlug": "rust-crates"
+    },
+    {
+      "description": "Group non-major Python generator updates",
+      "matchManagers": ["pip_requirements"],
+      "matchUpdateTypes": ["minor", "patch", "pin"],
+      "groupName": "python generators",
+      "groupSlug": "python-generators"
+    },
+    {
+      "description": "Group non-major Buf plugin and rust generator updates",
+      "matchManagers": ["custom.regex"],
+      "matchUpdateTypes": ["minor", "patch", "pin"],
+      "groupName": "codegen toolchain",
+      "groupSlug": "codegen-toolchain"
+    },
+    {
+      "description": "Group non-major GitHub Actions updates",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "GitHub Actions",
+      "groupSlug": "github-actions"
+    },
+    {
+      "description": "Keep nanopb generator on 0.4.6 to match the firmware runtime",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["nanopb"],
+      "allowedVersions": "<=0.4.6"
+    },
+    {
+      "description": "Keep Python protobuf and setuptools pins required by nanopb 0.4.6",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["protobuf", "setuptools"],
+      "enabled": false
+    },
+    {
+      "description": "Keep the JS plugin on 3.21.x while the CLI still uses google-protobuf 3",
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["google-protobuf"],
+      "allowedVersions": "<4.0.0"
+    },
+    {
+      "description": "Keep rust-protobuf generator on 2.x until the crate migrates",
+      "matchDatasources": ["crate"],
+      "matchPackageNames": ["protobuf-codegen"],
+      "allowedVersions": "<3.0.0"
+    }
   ]
 }

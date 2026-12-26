@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "go",
+  "include-component-in-tag": false,
+  "include-v-in-tag": true,
+  "last-release-sha": "dc6ec0f99ceed7263a1fbb35523d24aeea454ca3",
+  "packages": {
+    ".": {
+      "release-type": "go",
+      "package-name": "domopool-proto",
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}

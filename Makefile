@@ -1,36 +1,33 @@
-PROTOC_IMAGE := protoc
+PYTHON ?= 3.11
+UV ?= uv
+BUF ?= buf
+VENV := .venv
+PROTOBUF_CODEGEN_VERSION := 2.28.0
+GENERATED := domopool.pb.go src/domopool.pb.c src/domopool.pb.h js/domopool_pb.js rust/src/domopool.rs
 
-#-----------------------------------------------------------------------------
-# BUILD
-#-----------------------------------------------------------------------------
+export PATH := $(CURDIR)/$(VENV)/bin:$(HOME)/.cargo/bin:$(PATH)
 
-.PHONY: all
-all:
-	podman build -t protoc .
-	podman run --rm -v $$(pwd):$$(pwd) -w $$(pwd) $(PROTOC_IMAGE) \
-		nanopb_generator \
-		-D src \
-		domopool.proto
+.PHONY: all generate lint breaking tools check
 
-	podman run --rm -v $$(pwd):$$(pwd) -w $$(pwd) $(PROTOC_IMAGE) \
-		protoc \
-		-I/usr/include \
-		-I. \
-		--go_out=$(GOPATH)/src \
-		--js_out=import_style=commonjs,binary:js \
-		--rust_out=rust/src \
-		domopool.proto
+all: generate
 
-	# podman run --rm -v $$(pwd):$$(pwd) -w $$(pwd) $(PROTOC_IMAGE) \
-	# 	protoc \
-	# 	-I/usr/include \
-	# 	-I. \
-	# 	--rust_out=. \
-	# 	domopool.proto
+tools: $(VENV)/bin/protoc-gen-nanopb
+	@command -v $(BUF) >/dev/null || { echo "buf is required: https://buf.build/docs/cli/installation/"; exit 1; }
+	@command -v $(UV) >/dev/null || { echo "uv is required: https://docs.astral.sh/uv/"; exit 1; }
+	@command -v protoc-gen-rust >/dev/null || cargo install protobuf-codegen --version $(PROTOBUF_CODEGEN_VERSION) --locked
 
-	# podman run --rm -v $$(pwd):$$(pwd) -w $$(pwd) $(PROTOC_IMAGE) \
-	# 	protoc-wrapper \
-	# 	-I/usr/include \
-	# 	-I. \
-	# 	--js_out=import_style=commonjs,binary:js \
-	# 	domopool.proto /usr/include/github.com/gogo/protobuf/gogoproto/gogo.proto
+$(VENV)/bin/protoc-gen-nanopb: tools/requirements.txt
+	$(UV) venv --python $(PYTHON) $(VENV)
+	$(UV) pip install --python $(VENV)/bin/python -r tools/requirements.txt
+
+lint:
+	$(BUF) lint
+
+generate: lint tools
+	$(BUF) generate
+
+breaking:
+	$(BUF) breaking --against '.git#branch=main'
+
+check: generate
+	git diff --exit-code -- $(GENERATED)

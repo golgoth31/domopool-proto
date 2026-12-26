@@ -1,0 +1,55 @@
+name: Proto
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proto-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+      - uses: bufbuild/buf-action@v1.7.0
+        with:
+          version: 1.76.0
+          setup_only: true
+          github_token: ${{ github.token }}
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Lint
+        run: make lint
+      - name: Check breaking changes
+        if: github.event_name == 'pull_request'
+        run: buf breaking --against "https://github.com/${{ github.repository }}.git#branch=${{ github.base_ref }}"
+      - name: Generate stubs
+        run: make generate
+      - name: Commit generated stubs
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          if git diff --quiet -- domopool.pb.go src/domopool.pb.c src/domopool.pb.h js/domopool_pb.js rust/src/domopool.rs; then
+            echo "Generated stubs are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- domopool.pb.go src/domopool.pb.c src/domopool.pb.h js/domopool_pb.js rust/src/domopool.rs
+          git commit -m "chore: regenerate protobuf stubs"
+          git push origin "HEAD:${{ github.head_ref }}"
+      - name: Ensure generated files are committed
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+        run: git diff --exit-code -- domopool.pb.go src/domopool.pb.c src/domopool.pb.h js/domopool_pb.js rust/src/domopool.rs

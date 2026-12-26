@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/golgoth31/domopool-proto/compare/v2.1.0...v2.2.0) (2026-12-26)
+
+
+### Features
+
+* add TypeScript protobuf stubs ([#23](https://github.com/golgoth31/domopool-proto/issues/23)) ([6a6bd8f](https://github.com/golgoth31/domopool-proto/commit/6a6bd8f18a12d469a82d869fafa503851f6a9bf7))
+
 ## [2.1.0](https://github.com/golgoth31/domopool-proto/compare/v2.0.0...v2.1.0) (2026-12-26)
 
 

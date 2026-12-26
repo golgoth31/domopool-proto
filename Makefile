@@ -31,3 +31,4 @@ breaking:
 
 check: generate
 	git diff --exit-code -- $(GENERATED)
+	test -z "$$(git ls-files --others --exclude-standard -- $(GENERATED))"

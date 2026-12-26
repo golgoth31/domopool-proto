@@ -18,3 +18,6 @@ lint:
 breaking:
   use:
     - FILE
+  except:
+    # The v2 Go module path requires this go_package update.
+    - FILE_SAME_GO_PACKAGE

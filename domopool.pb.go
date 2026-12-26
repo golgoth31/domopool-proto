@@ -2230,7 +2230,7 @@ const file_domopool_proto_rawDesc = "" +
 	"\x02ch\x10\x01\x12\x06\n" +
 	"\x02ph\x10\x02\x12\a\n" +
 	"\x03all\x10\x03\x12\t\n" +
-	"\x05light\x10\x04B4Z2github.com/golgoth31/domopool-proto;domopool_protob\x06proto3"
+	"\x05light\x10\x04B7Z5github.com/golgoth31/domopool-proto/v2;domopool_protob\x06proto3"
 
 var (
 	file_domopool_proto_rawDescOnce sync.Once

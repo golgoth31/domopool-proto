@@ -14,7 +14,7 @@ all: generate
 tools: $(VENV)/bin/protoc-gen-nanopb
 	@command -v $(BUF) >/dev/null || { echo "buf is required: https://buf.build/docs/cli/installation/"; exit 1; }
 	@command -v $(UV) >/dev/null || { echo "uv is required: https://docs.astral.sh/uv/"; exit 1; }
-	@cargo install --list | grep -q "^protobuf-codegen v$(PROTOBUF_CODEGEN_VERSION):" || cargo install protobuf-codegen --version $(PROTOBUF_CODEGEN_VERSION) --locked --force
+	@grep -q "\"protobuf-codegen $(PROTOBUF_CODEGEN_VERSION) " $(HOME)/.cargo/.crates.toml 2>/dev/null || cargo install protobuf-codegen --version $(PROTOBUF_CODEGEN_VERSION) --locked --force
 
 $(VENV)/bin/protoc-gen-nanopb: tools/requirements.txt
 	$(UV) venv --python $(PYTHON) $(VENV)

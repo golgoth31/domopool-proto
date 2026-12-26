@@ -45,10 +45,10 @@ typedef struct _domopool_Mqtt {
 
 typedef struct _domopool_Network {
     bool dhcp;
-    char ip[15];
-    char netmask[15];
-    char gateway[15];
-    char dns[15];
+    char ip[16];
+    char netmask[16];
+    char gateway[16];
+    char dns[16];
     bool allow_post;
     bool has_mqtt;
     domopool_Mqtt mqtt;
@@ -775,7 +775,7 @@ extern const pb_msgdesc_t domopool_Relay_msg;
 #define domopool_Ads115Alarms_size               6
 #define domopool_Alarms_size                     46
 #define domopool_AnalogSensor_size               46
-#define domopool_Config_size                     1484
+#define domopool_Config_size                     1488
 #define domopool_Global_size                     33
 #define domopool_Infos_size                      507
 #define domopool_Limits_size                     75
@@ -783,7 +783,7 @@ extern const pb_msgdesc_t domopool_Relay_msg;
 #define domopool_MqttAlarms_size                 8
 #define domopool_Mqtt_size                       132
 #define domopool_NTP_size                        142
-#define domopool_Network_size                    348
+#define domopool_Network_size                    352
 #define domopool_Pump_size                       26
 #define domopool_Relay_size                      16
 #define domopool_Sensors_size                    290

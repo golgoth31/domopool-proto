@@ -1,0 +1,33 @@
+{
+  "name": "@golgoth31/domopool-proto",
+  "version": "2.0.0",
+  "description": "Generated JavaScript protobuf bindings for the domopool project",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/golgoth31/domopool-proto.git"
+  },
+  "homepage": "https://github.com/golgoth31/domopool-proto",
+  "main": "js/domopool_pb.js",
+  "exports": {
+    ".": "./js/domopool_pb.js"
+  },
+  "files": [
+    "js/domopool_pb.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "dependencies": {
+    "google-protobuf": "^4.0.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node scripts/js-check.js"
+  }
+}

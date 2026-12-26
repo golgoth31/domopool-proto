@@ -16,6 +16,25 @@ make generate
 
 `make generate` lints the schema, installs the pinned local plugins (`nanopb` 0.4.9.3 on Python 3.11, and `protobuf-codegen` 3.7.2), and runs `buf generate`.
 
+## JavaScript package
+
+The generated CommonJS stub is packaged as `@golgoth31/domopool-proto`. A CLI can depend on a git tag without copying `js/domopool_pb.js`:
+
+```bash
+npm install github:golgoth31/domopool-proto#vX.Y.Z
+```
+
+Each GitHub Release also publishes the same package to GitHub Packages:
+
+```
+@golgoth31:registry=https://npm.pkg.github.com
+```
+
+```js
+const domopool = require("@golgoth31/domopool-proto");
+const config = domopool.Config.deserializeBinary(buffer);
+```
+
 Other targets:
 
 ```bash

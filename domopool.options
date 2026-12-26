@@ -1,10 +1,10 @@
 domopool.Mqtt.server max_size:128
 domopool.NTP.server max_size:128
 domopool.Temp.addr max_size:31
-domopool.Network.ip max_size:15
-domopool.Network.netmask max_size:15
-domopool.Network.gateway max_size:15
-domopool.Network.dns max_size:15
+domopool.Network.ip max_size:16
+domopool.Network.netmask max_size:16
+domopool.Network.gateway max_size:16
+domopool.Network.dns max_size:16
 domopool.Infos.compile max_size:128
 domopool.Infos.board_name max_size:128
 domopool.Versions.domopool max_size:20

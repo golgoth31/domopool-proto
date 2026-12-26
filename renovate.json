@@ -106,6 +106,12 @@
       "groupSlug": "go-protobuf"
     },
     {
+      "description": "Keep the JavaScript runtime and Buf plugin on the same protobuf version",
+      "matchPackageNames": ["google-protobuf"],
+      "groupName": "JavaScript protobuf",
+      "groupSlug": "javascript-protobuf"
+    },
+    {
       "description": "Keep the Rust protobuf runtime and generator together",
       "matchDatasources": ["crate"],
       "matchPackageNames": ["protobuf", "protobuf-codegen"],
